@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo Oficial | Indumentaria</title>
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --text: #18181b;
+      --muted: #71717a;
+      --border: #e4e4e7;
+      --accent: #18181b;
+      --accent-text: #ffffff;
+      --wa: #16a34a;
+      --wa-hover: #15803d;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 84px;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-ig {
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+    }
+
+    .btn-lista-top {
+      background: var(--accent);
+      color: var(--accent-text);
+      border: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge {
+      background: #ffffff;
+      color: #18181b;
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .hero {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 16px 12px;
+    }
+
+    .hero h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 620px;
+    }
+
+    .info-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin-top: 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .filters-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .controls-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .controls-row {
+        grid-template-columns: 220px 220px 1fr;
+      }
+    }
+
+    select, input[type="search"] {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+
+    .grid {
+      max-width: 1120px;
+      margin: 8px auto 24px;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      background: #f4f4f5;
+      overflow: hidden;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .tag-cat {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(24, 24, 27, 0.82);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .card-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .card-brand {
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .card-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .card-price {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .card-sizes {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    .empty-state {
+      max-width: 1120px;
+      margin: 24px auto;
+      padding: 32px 16px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    footer {
+      max-width: 1120px;
+      margin: 24px auto 0;
+      padding: 24px 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: grid;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      footer { grid-template-columns: 2fr 1fr 1fr; }
+    }
+
+    footer strong { color: var(--text); display: block; margin-bottom: 4px; }
+
+    /* Modal / Drawer */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+    }
+
+    @media (min-width: 640px) {
+      .overlay { align-items: center; padding: 16px; }
+    }
+
+    .overlay.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 18px 18px 0 0;
+      padding: 20px;
+      position: relative;
+    }
+
+    @media (min-width: 640px) {
+      .modal { border-radius: 18px; }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .modal-img {
+      width: 100%;
+      max-height: 320px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      background: #f4f4f5;
+    }
+
+    .opt-group { margin: 14px 0; }
+    .opt-label { font-size: 0.82rem; font-weight: 700; margin-bottom: 6px; display: block; }
+    .opt-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .opt-btn {
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .opt-btn.selected {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .modal-actions {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn-wa {
+      background: var(--wa);
+      color: #fff;
+      border: none;
+      padding: 13px 16px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      display: block;
+    }
+
+    .btn-wa:hover { background: var(--wa-hover); }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+
+    .remove-item {
+      color: #dc2626;
+      background: none;
+      border: none;
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .floating-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 520px;
+      background: var(--accent);
+      color: var(--accent-text);
+      padding: 12px 16px;
+      border-radius: 14px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      z-index: 30;
+      cursor: pointer;
+    }
+
+    .floating-bar.visible { display: flex; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="topbar">
+      <div class="brand">
+        <span id="store-name" style="font-size:1.2rem;font-weight:800;color:var(--text);">MI TIENDA</span>
+        <span id="store-subtitle">Catálogo online · Consultas por WhatsApp</span>
+      </div>
+      <div class="top-actions">
+        <a id="ig-link" href="#" target="_blank" rel="noopener" class="btn-ig">Instagram</a>
+        <button class="btn-lista-top" onclick="abrirLista()">
+          Mi lista <span class="badge" id="badge-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Encontrá lo que buscás</h1>
+    <p>Elegí las prendas que te gustan, seleccioná tu talle y color, y consultanos disponibilidad al instante por WhatsApp.</p>
+    <div class="info-strip">
+      <span id="info-address">📍 Dirección del local</span>
+      <span id="info-hours">🕒 Horarios de atención</span>
+    </div>
+  </section>
+
+  <section class="filters-wrap">
+    <div class="filter-row" id="category-pills">
+      <button class="pill active" data-cat="Todo">Todo</button>
+      <button class="pill" data-cat="Hombre">Hombre</button>
+      <button class="pill" data-cat="Mujer">Mujer</button>
+      <button class="pill" data-cat="Unisex">Unisex</button>
+      <button class="pill" data-cat="Accesorios">Accesorios</button>
+    </div>
+
+    <div class="controls-row">
+      <select id="price-filter">
+        <option value="all">Todos los precios</option>
+        <option value="0-30000">Hasta $30.000</option>
+        <option value="30000-60000">$30.000 a $60.000</option>
+        <option value="60000-100000">$60.000 a $100.000</option>
+        <option value="100000-9999999">Más de $100.000</option>
+      </select>
+
+      <select id="sort-filter">
+        <option value="nuevo">Lo más nuevo</option>
+        <option value="precio-asc">Precio: menor a mayor</option>
+        <option value="precio-desc">Precio: mayor a menor</option>
+      </select>
+
+      <input type="search" id="search-input" placeholder="Buscar prenda (ej: remera, jean, buzo)..." />
+    </div>
+  </section>
+
+  <main class="grid" id="products-grid"></main>
+  <div class="empty-state" id="empty-state" style="display:none;">
+    No encontramos prendas con ese filtro. Probá cambiando la categoría o el rango de precio.
+  </div>
+
+  <footer>
+    <div>
+      <strong>Condiciones del catálogo</strong>
+      Las imágenes son ilustrativas. Los colores y talles reflejan el stock al momento de la última actualización. Confirmá disponibilidad por WhatsApp antes de acercarte al local o coordinar envío.
+    </div>
+    <div>
+      <strong>Local y Horarios</strong>
+      <div id="footer-address">Dirección del local</div>
+      <div id="footer-hours">Lun a Sáb · 9 a 13 y 17 a 21</div>
+    </div>
+    <div>
+      <strong>Contacto directo</strong>
+      <div id="footer-wa">WhatsApp: +54 9 381 000-0000</div>
+      <div id="footer-ig">Instagram: @mitienda</div>
+    </div>
+  </footer>
+
+  <!-- Barra flotante inferior cuando hay prendas en la lista -->
+  <div class="floating-bar" id="floating-bar" onclick="abrirLista()">
+    <div>
+      <strong id="floating-count">1 artículo en tu lista</strong>
+      <div style="font-size:0.78rem;opacity:0.85;">Tocá para enviar consulta por WhatsApp</div>
+    </div>
+    <span style="font-weight:700;">Ver lista →</span>
+  </div>
+
+  <!-- Modal detalle de producto -->
+  <div class="overlay" id="product-modal" onclick="cerrarSiFondo(event, 'product-modal')">
+    <div class="modal">
+      <button class="modal-close" onclick="cerrarModal('product-modal')">×</button>
+      <img id="m-img" class="modal-img" src="" alt="" />
+      <div class="card-brand" id="m-brand"></div>
+      <h2 id="m-title" style="font-size:1.25rem;margin:2px 0 4px;"></h2>
+      <div id="m-price" style="font-size:1.2rem;font-weight:800;"></div>
+      <p id="m-desc" style="font-size:0.88rem;color:var(--muted);margin-top:8px;"></p>
+
+      <div class="opt-group">
+        <span class="opt-label">Talle</span>
+        <div class="opt-pills" id="m-sizes"></div>
+      </div>
+
+      <div class="opt-group">
+        <span class="opt-label">Color</span>
+        <div class="opt-pills" id="m-colors"></div>
+      </div>
+
+      <div class="modal-actions">
+        <a id="m-wa-direct" href="#" target="_blank" rel="noopener" class="btn-wa">Consultar esta prenda por WhatsApp</a>
+        <button class="btn-secondary" onclick="agregarALista()">+ Agregar a mi lista de consulta</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Mi Lista -->
+  <div class="overlay" id="list-modal" onclick="cerrarSiFondo(event, 'list-modal')">
+    <div class="modal">
+      <button class="modal-close" onclick="cerrarModal('list-modal')">×</button>
+      <h2 style="font-size:1.25rem;margin-bottom:4px;">Mi lista de consulta</h2>
+      <p style="font-size:0.85rem;color:var(--muted);margin-bottom:12px;">
+        Juntá las prendas que te interesan y mandanos una sola consulta por WhatsApp para confirmar stock.
+      </p>
+      <div id="list-items-container"></div>
+      <div class="modal-actions" id="list-actions" style="display:none;">
+        <a id="list-wa-btn" href="#" target="_blank" rel="noopener" class="btn-wa">Consultar todo por WhatsApp</a>
+        <button class="btn-secondary" onclick="vaciarLista()">Vaciar lista</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. EDITÁ ACÁ LOS DATOS DE TU TIENDA
+    // =========================================================
+    const CONFIG_TIENDA = {
+      nombre: "MI TIENDA INDUMENTARIA",
+      subtitulo: "Catálogo online · Envíos y retiro en local",
+      whatsapp: "5493810000000", // Código de país + 9 + código de área + número (sin + ni espacios)
+      whatsappTextoVisible: "381 000-0000",
+      instagramUsuario: "mitienda_ok",
+      instagramUrl: "https://instagram.com/",
+      direccion: "San Miguel de Tucumán, Tucumán",
+      horarios: "Lun a Sáb · 9 a 13 y 17 a 21 hs"
+    };
+
+    // =========================================================
+    // 2. EDITÁ ACÁ TUS PRENDAS (PODÉS COPIAR Y PEGAR BLOQUES)
+    // =========================================================
+    const PRODUCTOS = [
+      {
+        id: "ART-01",
+        nombre: "Remera Boxy Fit Algodón",
+        marca: "Básicos",
+        categoria: "Hombre",
+        precio: 24900,
+        talles: ["S", "M", "L", "XL"],
+        colores: ["Negro", "Blanco", "Crudo"],
+        imagen: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80",
+        descripcion: "Algodón peinado 24/1 de corte amplio y cuello reforzado."
+      },
+      {
+        id: "ART-02",
+        nombre: "Jean Wide Leg Tiro Alto",
+        marca: "Denim Co",
+        categoria: "Mujer",
+        precio: 54000,
+        talles: ["36", "38", "40", "42"],
+        colores: ["Azul Clásico", "Celeste"],
+        imagen: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=700&q=80",
+        descripcion: "Denim rígido 100% algodón con calce holgado."
+      },
+      {
+        id: "ART-03",
+        nombre: "Buzo Hoodie Oversize",
+        marca: "Urban",
+        categoria: "Unisex",
+        precio: 48500,
+        talles: ["M", "L", "XL"],
+        colores: ["Gris Melange", "Negro", "Verde Musgo"],
+        imagen: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80",
+        descripcion: "Frisa invisible pesada con capucha forrada y bolsillo canguro."
+      },
+      {
+        id: "ART-04",
+        nombre: "Gorra Gabardina Lavada",
+        marca: "Accesorios",
+        categoria: "Accesorios",
+        precio: 16500,
+        talles: ["Único"],
+        colores: ["Beige", "Negro"],
+        imagen: "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=700&q=80",
+        descripcion: "Regulable con hebilla metálica trasera."
+      }
+    ];
+
+    // =========================================================
+    // LÓGICA DEL CATÁLOGO (NO HACE FALTA TOCAR NADA DE ACÁ PARA ABAJO)
+    // =========================================================
+    let categoriaActiva = "Todo";
+    let productoActual = null;
+    let talleSeleccionado = "";
+    let colorSeleccionado = "";
+    let miLista = JSON.parse(localStorage.getItem("catalogo_lista") || "[]");
+
+    const formatoPrecio = (n) => "$" + n.toLocaleString("es-AR");
+
+    function initTienda() {
+      document.title = CONFIG_TIENDA.nombre + " | Catálogo";
+      document.getElementById("store-name").textContent = CONFIG_TIENDA.nombre;
+      document.getElementById("store-subtitle").textContent = CONFIG_TIENDA.subtitulo;
+      document.getElementById("ig-link").href = CONFIG_TIENDA.instagramUrl;
+      document.getElementById("ig-link").textContent = "@" + CONFIG_TIENDA.instagramUsuario;
+      document.getElementById("info-address").textContent = "📍 " + CONFIG_TIENDA.direccion;
+      document.getElementById("info-hours").textContent = "🕒 " + CONFIG_TIENDA.horarios;
+      document.getElementById("footer-address").textContent = CONFIG_TIENDA.direccion;
+      document.getElementById("footer-hours").textContent = CONFIG_TIENDA.horarios;
+      document.getElementById("footer-wa").textContent = "WhatsApp: " + CONFIG_TIENDA.whatsappTextoVisible;
+      document.getElementById("footer-ig").textContent = "Instagram: @" + CONFIG_TIENDA.instagramUsuario;
+      actualizarContadorLista();
+      renderProductos();
+    }
+
+    function renderProductos() {
+      const grid = document.getElementById("products-grid");
+      const empty = document.getElementById("empty-state");
+      const rango = document.getElementById("price-filter").value;
+      const orden = document.getElementById("sort-filter").value;
+      const texto = document.getElementById("search-input").value.toLowerCase().trim();
+
+      let filtrados = PRODUCTOS.filter((p) => {
+        const matchCat = categoriaActiva === "Todo" || p.categoria === categoriaActiva;
+        const matchText = !texto || p.nombre.toLowerCase().includes(texto) || p.marca.toLowerCase().includes(texto);
+        let matchPrice = true;
+        if (rango !== "all") {
+          const [min, max] = rango.split("-").map(Number);
+          matchPrice = p.precio >= min && p.precio <= max;
+        }
+        return matchCat && matchText && matchPrice;
+      });
+
+      if (orden === "precio-asc") filtrados.sort((a, b) => a.precio - b.precio);
+      if (orden === "precio-desc") filtrados.sort((a, b) => b.precio - a.precio);
+
+      if (!filtrados.length) {
+        grid.innerHTML = "";
+        empty.style.display = "block";
+        return;
+      }
+
+      empty.style.display = "none";
+      grid.innerHTML = filtrados.map((p) => `
+        <article class="card" onclick="abrirProducto('${p.id}')">
+          <div class="card-img-wrap">
+            <span class="tag-cat">${p.categoria}</span>
+            <img src="${p.imagen}" alt="${p.nombre}" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <div class="card-brand">${p.marca}</div>
+            <div class="card-title">${p.nombre}</div>
+            <div class="card-price">${formatoPrecio(p.precio)}</div>
+            <div class="card-sizes">Talles: ${p.talles.join(" · ")}</div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function abrirProducto(id) {
+      productoActual = PRODUCTOS.find((p) => p.id === id);
+      if (!productoActual) return;
+
+      talleSeleccionado = productoActual.talles[0] || "";
+      colorSeleccionado = productoActual.colores[0] || "";
+
+      document.getElementById("m-img").src = productoActual.imagen;
+      document.getElementById("m-brand").textContent = `${productoActual.marca} · ${productoActual.id}`;
+      document.getElementById("m-title").textContent = productoActual.nombre;
+      document.getElementById("m-price").textContent = formatoPrecio(productoActual.precio);
+      document.getElementById("m-desc").textContent = productoActual.descripcion || "";
+
+      renderOpcionesModal();
+      document.getElementById("product-modal").classList.add("open");
+    }
+
+    function renderOpcionesModal() {
+      document.getElementById("m-sizes").innerHTML = productoActual.talles.map((t) => `
+        <button class="opt-btn ${t === talleSeleccionado ? "selected" : ""}" onclick="seleccionarTalle('${t}')">${t}</button>
+      `).join("");
+
+      document.getElementById("m-colors").innerHTML = productoActual.colores.map((c) => `
+        <button class="opt-btn ${c === colorSeleccionado ? "selected" : ""}" onclick="seleccionarColor('${c}')">${c}</button>
+      `).join("");
+
+      const msg = `Hola! Quiero consultar disponibilidad de:\n• ${productoActual.nombre} (${productoActual.id})\n• Talle: ${talleSeleccionado}\n• Color: ${colorSeleccionado}\n• Precio publicado: ${formatoPrecio(productoActual.precio)}`;
+      document.getElementById("m-wa-direct").href = `https://wa.me/${CONFIG_TIENDA.whatsapp}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function seleccionarTalle(t) { talleSeleccionado = t; renderOpcionesModal(); }
+    function seleccionarColor(c) { colorSeleccionado = c; renderOpcionesModal(); }
+
+    function agregarALista() {
+      if (!productoActual) return;
+      miLista.push({
+        id: productoActual.id,
+        nombre: productoActual.nombre,
+        precio: productoActual.precio,
+        talle: talleSeleccionado,
+        color: colorSeleccionado
+      });
+      localStorage.setItem("catalogo_lista", JSON.stringify(miLista));
+      actualizarContadorLista();
+      cerrarModal("product-modal");
+    }
+
+    function actualizarContadorLista() {
+      document.getElementById("badge-count").textContent = miLista.length;
+      const bar = document.getElementById("floating-bar");
+      if (miLista.length > 0) {
+        bar.classList.add("visible");
+        document.getElementById("floating-count").textContent =
+          miLista.length === 1 ? "1 artículo en tu lista" : `${miLista.length} artículos en tu lista`;
+      } else {
+        bar.classList.remove("visible");
+      }
+    }
+
+    function abrirLista() {
+      const container = document.getElementById("list-items-container");
+      const actions = document.getElementById("list-actions");
+
+      if (!miLista.length) {
+        container.innerHTML = `<p style="color:var(--muted);padding:16px 0;">Todavía no agregaste ninguna prenda a tu lista.</p>`;
+        actions.style.display = "none";
+      } else {
+        let total = 0;
+        container.innerHTML = miLista.map((item, idx) => {
+          total += item.precio;
+          return `
+            <div class="list-item">
+              <div>
+                <strong>${item.nombre}</strong>
+                <div style="font-size:0.8rem;color:var(--muted);">Talle: ${item.talle} · Color: ${item.color} · ${formatoPrecio(item.precio)}</div>
+              </div>
+              <button class="remove-item" onclick="quitarDeLista(${idx})">Quitar</button>
+            </div>
+          `;
+        }).join("") + `<div style="padding-top:12px;font-weight:800;text-align:right;">Total estimado: ${formatoPrecio(total)}</div>`;
+
+        const lineas = miLista.map((it, i) => `${i + 1}. ${it.nombre} (${it.id}) - Talle: ${it.talle} - Color: ${it.color} (${formatoPrecio(it.precio)})`);
+        const msg = `Hola! Quiero consultar stock de estos artículos:\n\n${lineas.join("\n")}`;
+        document.getElementById("list-wa-btn").href = `https://wa.me/${CONFIG_TIENDA.whatsapp}?text=${encodeURIComponent(msg)}`;
+        actions.style.display = "grid";
+      }
+
+      document.getElementById("list-modal").classList.add("open");
+    }
+
+    function quitarDeLista(index) {
+      miLista.splice(index, 1);
+      localStorage.setItem("catalogo_lista", JSON.stringify(miLista));
+      actualizarContadorLista();
+      abrirLista();
+    }
+
+    function vaciarLista() {
+      miLista = [];
+      localStorage.setItem("catalogo_lista", JSON.stringify(miLista));
+      actualizarContadorLista();
+      abrirLista();
+    }
+
+    function cerrarModal(id) { document.getElementById(id).classList.remove("open"); }
+    function cerrarSiFondo(e, id) { if (e.target.id === id) cerrarModal(id); }
+
+    document.querySelectorAll("#category-pills .pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#category-pills .pill").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        categoriaActiva = btn.dataset.cat;
+        renderProductos();
+      });
+    });
+
+    document.getElementById("price-filter").addEventListener("change", renderProductos);
+    document.getElementById("sort-filter").addEventListener("change", renderProductos);
+    document.getElementById("search-input").addEventListener("input", renderProductos);
+
+    initTienda();
+  </script>
+</body>
+</html>
