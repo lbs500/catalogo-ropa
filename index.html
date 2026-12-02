@@ -3,16 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Catálogo Oficial | Indumentaria</title>
+  <title>TIENDA | Catálogo</title>
   <style>
     :root {
-      --bg: #faf9f6;
-      --surface: #ffffff;
-      --text: #18181b;
-      --muted: #71717a;
-      --border: #e4e4e7;
-      --accent: #18181b;
-      --accent-text: #ffffff;
+      --bg: #09090b;
+      --surface: #141417;
+      --surface-2: #1c1c21;
+      --text: #fafafa;
+      --muted: #a1a1aa;
+      --border: #27272a;
+      --accent: #ffffff;
+      --accent-text: #09090b;
       --wa: #16a34a;
       --wa-hover: #15803d;
       --radius: 12px;
@@ -31,7 +32,8 @@
     a { color: inherit; text-decoration: none; }
 
     header {
-      background: var(--surface);
+      background: rgba(9, 9, 11, 0.92);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
@@ -74,6 +76,7 @@
       border: 1px solid var(--border);
       border-radius: 999px;
       background: var(--surface);
+      color: var(--text);
     }
 
     .btn-lista-top {
@@ -83,7 +86,7 @@
       padding: 8px 14px;
       border-radius: 999px;
       font-size: 0.85rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -91,8 +94,8 @@
     }
 
     .badge {
-      background: #ffffff;
-      color: #18181b;
+      background: var(--bg);
+      color: var(--text);
       border-radius: 999px;
       padding: 1px 7px;
       font-size: 0.75rem;
@@ -148,6 +151,7 @@
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
+      color: var(--text);
       font-size: 0.85rem;
       font-weight: 500;
       cursor: pointer;
@@ -158,6 +162,7 @@
       background: var(--accent);
       color: var(--accent-text);
       border-color: var(--accent);
+      font-weight: 600;
     }
 
     .controls-row {
@@ -180,6 +185,10 @@
       background: var(--surface);
       font-size: 0.85rem;
       color: var(--text);
+    }
+
+    input[type="search"]::placeholder {
+      color: var(--muted);
     }
 
     .grid {
@@ -206,18 +215,19 @@
       display: flex;
       flex-direction: column;
       cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
     }
 
     .card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+      border-color: #3f3f46;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.45);
     }
 
     .card-img-wrap {
       position: relative;
       aspect-ratio: 3 / 4;
-      background: #f4f4f5;
+      background: var(--surface-2);
       overflow: hidden;
     }
 
@@ -232,8 +242,9 @@
       position: absolute;
       top: 8px;
       left: 8px;
-      background: rgba(24, 24, 27, 0.82);
-      color: #fff;
+      background: rgba(9, 9, 11, 0.85);
+      color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.12);
       font-size: 0.7rem;
       font-weight: 600;
       padding: 3px 8px;
@@ -304,7 +315,7 @@
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.5);
+      background: rgba(0, 0, 0, 0.75);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -319,6 +330,7 @@
 
     .modal {
       background: var(--surface);
+      border: 1px solid var(--border);
       width: 100%;
       max-width: 520px;
       max-height: 90vh;
@@ -340,7 +352,8 @@
       height: 34px;
       border-radius: 50%;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--surface-2);
+      color: var(--text);
       font-size: 1.1rem;
       cursor: pointer;
     }
@@ -351,7 +364,7 @@
       object-fit: cover;
       border-radius: 12px;
       margin-bottom: 14px;
-      background: #f4f4f5;
+      background: var(--surface-2);
     }
 
     .opt-group { margin: 14px 0; }
@@ -362,7 +375,8 @@
       padding: 7px 13px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--surface-2);
+      color: var(--text);
       font-size: 0.85rem;
       cursor: pointer;
     }
@@ -382,7 +396,7 @@
 
     .btn-wa {
       background: var(--wa);
-      color: #fff;
+      color: #ffffff;
       border: none;
       padding: 13px 16px;
       border-radius: 10px;
@@ -396,7 +410,7 @@
     .btn-wa:hover { background: var(--wa-hover); }
 
     .btn-secondary {
-      background: var(--surface);
+      background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
       padding: 11px 16px;
@@ -417,7 +431,7 @@
     }
 
     .remove-item {
-      color: #dc2626;
+      color: #f87171;
       background: none;
       border: none;
       font-size: 0.8rem;
@@ -439,7 +453,7 @@
       display: none;
       align-items: center;
       justify-content: space-between;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.65);
       z-index: 30;
       cursor: pointer;
     }
@@ -452,8 +466,8 @@
   <header>
     <div class="topbar">
       <div class="brand">
-        <span id="store-name" style="font-size:1.2rem;font-weight:800;color:var(--text);">MI TIENDA</span>
-        <span id="store-subtitle">Catálogo online · Consultas por WhatsApp</span>
+        <span id="store-name" style="font-size:1.2rem;font-weight:800;color:var(--text);">TIENDA</span>
+        <span id="store-subtitle">Envios y retiros</span>
       </div>
       <div class="top-actions">
         <a id="ig-link" href="#" target="_blank" rel="noopener" class="btn-ig">Instagram</a>
@@ -468,8 +482,7 @@
     <h1>Encontrá lo que buscás</h1>
     <p>Elegí las prendas que te gustan, seleccioná tu talle y color, y consultanos disponibilidad al instante por WhatsApp.</p>
     <div class="info-strip">
-      <span id="info-address">📍 Dirección del local</span>
-      <span id="info-hours">🕒 Horarios de atención</span>
+      <span id="info-address">📍 San Miguel de Tucumán, Tucumán</span>
     </div>
   </section>
 
@@ -512,14 +525,13 @@
       Las imágenes son ilustrativas. Los colores y talles reflejan el stock al momento de la última actualización. Confirmá disponibilidad por WhatsApp antes de acercarte al local o coordinar envío.
     </div>
     <div>
-      <strong>Local y Horarios</strong>
-      <div id="footer-address">Dirección del local</div>
-      <div id="footer-hours">Lun a Sáb · 9 a 13 y 17 a 21</div>
+      <strong>Ubicación</strong>
+      <div id="footer-address">San Miguel de Tucumán, Tucumán</div>
     </div>
     <div>
       <strong>Contacto directo</strong>
-      <div id="footer-wa">WhatsApp: +54 9 381 000-0000</div>
-      <div id="footer-ig">Instagram: @mitienda</div>
+      <div id="footer-wa">WhatsApp: 381</div>
+      <div id="footer-ig">Instagram: @offstyl_</div>
     </div>
   </footer>
 
@@ -527,7 +539,7 @@
   <div class="floating-bar" id="floating-bar" onclick="abrirLista()">
     <div>
       <strong id="floating-count">1 artículo en tu lista</strong>
-      <div style="font-size:0.78rem;opacity:0.85;">Tocá para enviar consulta por WhatsApp</div>
+      <div style="font-size:0.78rem;opacity:0.8;">Tocá para enviar consulta por WhatsApp</div>
     </div>
     <span style="font-weight:700;">Ver lista →</span>
   </div>
@@ -580,14 +592,13 @@
     // 1. EDITÁ ACÁ LOS DATOS DE TU TIENDA
     // =========================================================
     const CONFIG_TIENDA = {
-      nombre: "MI TIENDA INDUMENTARIA",
-      subtitulo: "Catálogo online · Envíos y retiro en local",
-      whatsapp: "5493810000000", // Código de país + 9 + código de área + número (sin + ni espacios)
-      whatsappTextoVisible: "381 000-0000",
-      instagramUsuario: "mitienda_ok",
-      instagramUrl: "https://instagram.com/",
-      direccion: "San Miguel de Tucumán, Tucumán",
-      horarios: "Lun a Sáb · 9 a 13 y 17 a 21 hs"
+      nombre: "TIENDA",
+      subtitulo: "Envios y retiros",
+      whatsapp: "5493810000000", // Número completo para el enlace de WhatsApp (sin + ni espacios)
+      whatsappTextoVisible: "381",
+      instagramUsuario: "offstyl_",
+      instagramUrl: "https://instagram.com/offstyl_",
+      direccion: "San Miguel de Tucumán, Tucumán"
     };
 
     // =========================================================
@@ -658,9 +669,7 @@
       document.getElementById("ig-link").href = CONFIG_TIENDA.instagramUrl;
       document.getElementById("ig-link").textContent = "@" + CONFIG_TIENDA.instagramUsuario;
       document.getElementById("info-address").textContent = "📍 " + CONFIG_TIENDA.direccion;
-      document.getElementById("info-hours").textContent = "🕒 " + CONFIG_TIENDA.horarios;
       document.getElementById("footer-address").textContent = CONFIG_TIENDA.direccion;
-      document.getElementById("footer-hours").textContent = CONFIG_TIENDA.horarios;
       document.getElementById("footer-wa").textContent = "WhatsApp: " + CONFIG_TIENDA.whatsappTextoVisible;
       document.getElementById("footer-ig").textContent = "Instagram: @" + CONFIG_TIENDA.instagramUsuario;
       actualizarContadorLista();
